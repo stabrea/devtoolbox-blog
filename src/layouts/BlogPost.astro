@@ -1,0 +1,160 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import ShareButtons from '../components/ShareButtons.astro';
+import Newsletter from '../components/Newsletter.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { formatDate, getReadingTime } from '../utils/reading-time';
+
+interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  updatedDate?: Date;
+  author?: string;
+  category: string;
+  tags: string[];
+  image?: string;
+  imageAlt?: string;
+  headings: { depth: number; slug: string; text: string }[];
+  body: string;
+}
+
+const {
+  title,
+  description,
+  pubDate,
+  updatedDate,
+  author = 'DevTools Digest',
+  category,
+  tags,
+  image,
+  imageAlt: _imageAlt,
+  headings,
+  body,
+} = Astro.props;
+
+const readingTime = getReadingTime(body);
+const url = Astro.url.toString();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description: description,
+  author: {
+    '@type': 'Person',
+    name: author,
+  },
+  datePublished: pubDate.toISOString(),
+  dateModified: (updatedDate || pubDate).toISOString(),
+  publisher: {
+    '@type': 'Organization',
+    name: 'DevTools Digest',
+    url: 'https://devtools-digest.com',
+  },
+  mainEntityOfPage: url,
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  image={image}
+  type="article"
+  publishedTime={pubDate.toISOString()}
+  modifiedTime={(updatedDate || pubDate).toISOString()}
+  author={author}
+>
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <div class="container-wide py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_220px] gap-10">
+      <!-- Main Content -->
+      <div class="min-w-0">
+        <!-- Breadcrumbs -->
+        <nav class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 mb-6" aria-label="Breadcrumb">
+          <a href="/" class="hover:text-primary-600 dark:hover:text-primary-400">Home</a>
+          <span>/</span>
+          <a href="/blog" class="hover:text-primary-600 dark:hover:text-primary-400">Blog</a>
+          <span>/</span>
+          <span class="text-slate-700 dark:text-slate-300 truncate">{title}</span>
+        </nav>
+
+        <!-- Article Header -->
+        <header class="mb-8">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="badge">{category}</span>
+            <span class="text-sm text-slate-500 dark:text-slate-400">{readingTime} min read</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-slate-900 dark:text-white leading-tight mb-4">
+            {title}
+          </h1>
+
+          <p class="text-lg text-slate-600 dark:text-slate-400 mb-6">{description}</p>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-500 to-blue-600 flex items-center justify-center text-white font-bold text-sm">
+                {author.charAt(0)}
+              </div>
+              <div>
+                <p class="text-sm font-medium text-slate-900 dark:text-white">{author}</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">
+                  {formatDate(pubDate)}
+                  {updatedDate && (
+                    <span> &middot; Updated {formatDate(updatedDate)}</span>
+                  )}
+                </p>
+              </div>
+            </div>
+            <ShareButtons title={title} url={url} />
+          </div>
+        </header>
+
+        <!-- Article Body -->
+        <article class="prose prose-lg prose-slate dark:prose-invert max-w-none
+          prose-headings:font-display prose-headings:font-bold
+          prose-a:text-primary-600 dark:prose-a:text-primary-400 prose-a:no-underline hover:prose-a:underline
+          prose-img:rounded-xl prose-img:shadow-md">
+          <slot />
+        </article>
+
+        <!-- Ad Slot after content -->
+        <AdSlot format="horizontal" />
+
+        <!-- Tags -->
+        <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+          <div class="flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <span class="px-3 py-1 rounded-full text-sm bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                #{tag}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <!-- Share again at bottom -->
+        <div class="mt-6 flex items-center justify-between">
+          <p class="text-sm text-slate-500 dark:text-slate-400">Enjoyed this article? Share it!</p>
+          <ShareButtons title={title} url={url} />
+        </div>
+
+        <!-- Newsletter CTA -->
+        <div class="mt-12">
+          <Newsletter />
+        </div>
+      </div>
+
+      <!-- Sidebar: Table of Contents -->
+      <aside class="hidden lg:block">
+        <TableOfContents headings={headings} />
+        <div class="mt-8">
+          <AdSlot format="vertical" client="carbon" />
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

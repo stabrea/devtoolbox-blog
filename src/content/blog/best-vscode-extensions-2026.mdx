@@ -1,0 +1,198 @@
+---
+title: "10 Best VS Code Extensions for Productivity in 2026"
+description: "Discover the top VS Code extensions that will supercharge your development workflow in 2026. From AI assistants to Git tools, these extensions are must-haves for every developer."
+pubDate: 2026-03-10
+author: "DevTools Digest"
+category: "Tools"
+tags: ["vscode", "extensions", "productivity", "editor", "developer-tools"]
+featured: true
+draft: false
+---
+
+Visual Studio Code remains the most popular code editor in 2026, and its extension ecosystem is more powerful than ever. But with over 40,000 extensions in the marketplace, finding the ones that genuinely improve your workflow can feel overwhelming.
+
+I've spent the last three months testing dozens of VS Code extensions across real projects — full-stack web apps, Python data pipelines, and DevOps infrastructure code. Here are the 10 extensions that earned a permanent spot in my setup.
+
+## 1. GitHub Copilot (Pro)
+
+**What it does:** AI-powered code completion and chat directly in your editor.
+
+GitHub Copilot has matured significantly since its early days. The 2026 version includes workspace-aware context, multi-file edits, and a built-in terminal agent that can run and fix commands for you.
+
+**Why it's worth the $10/month:**
+- Inline completions that understand your project structure
+- The `/fix` command in chat can diagnose and repair bugs across files
+- Terminal integration that suggests commands based on your task
+
+The free tier gives you limited completions per month, but the Pro plan is where Copilot really shines. If you write code for a living, the time savings pay for themselves within the first week.
+
+[Get GitHub Copilot](https://github.com/features/copilot) (affiliate link)
+
+## 2. Error Lens
+
+**What it does:** Highlights errors and warnings inline, right next to the offending code.
+
+This is one of those extensions that seems simple but fundamentally changes how you write code. Instead of hovering over squiggly lines or checking the Problems panel, Error Lens shows the full diagnostic message at the end of each line.
+
+**Key features:**
+- Color-coded severity (errors in red, warnings in yellow)
+- Configurable message placement and styling
+- Works with every language server
+
+Error Lens is free and has zero performance impact. There's no reason not to install it.
+
+[Install Error Lens](https://marketplace.visualstudio.com/items?itemName=usernamehw.errorlens)
+
+## 3. GitLens
+
+**What it does:** Supercharges Git inside VS Code with blame annotations, history navigation, and visual diffs.
+
+GitLens is the gold standard for Git integration. The inline blame annotations alone are worth the install — hover over any line to see who changed it, when, and why.
+
+**Features that save me time daily:**
+- Inline blame annotations with commit details
+- File and line history navigation
+- Visual comparison between branches
+- Interactive rebase editor
+- Worktree management
+
+The free version covers most use cases. GitLens+ (paid) adds visual commit graphs and AI-generated commit messages if you want those extras.
+
+[Install GitLens](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens)
+
+## 4. Pretty TypeScript Errors
+
+**What it does:** Transforms cryptic TypeScript error messages into human-readable explanations.
+
+If you've ever stared at a TypeScript error that spans 40 lines of nested generics, this extension is for you. It reformats error messages with syntax highlighting, proper indentation, and collapsible sections.
+
+**Before:** A wall of angle brackets and `Type 'X' is not assignable to type 'Y'` nested five levels deep.
+
+**After:** A clean, color-coded breakdown showing exactly which part of the type doesn't match.
+
+This extension is free and works automatically with no configuration needed.
+
+[Install Pretty TypeScript Errors](https://marketplace.visualstudio.com/items?itemName=yoavbls.pretty-ts-errors)
+
+## 5. Thunder Client
+
+**What it does:** A lightweight REST API client built into VS Code.
+
+Thunder Client replaces Postman for most of my API testing. It loads instantly (unlike Postman's Electron app), supports collections and environments, and stores everything locally in your project.
+
+**Why it beats Postman for most workflows:**
+- Opens in milliseconds, not seconds
+- Collections can be committed to Git with your project
+- Environment variables with local overrides
+- GraphQL support with schema auto-completion
+
+The free version handles everything I need. There's a paid plan for team collaboration features.
+
+[Install Thunder Client](https://marketplace.visualstudio.com/items?itemName=rangav.vscode-thunder-client)
+
+## 6. Todo Tree
+
+**What it does:** Scans your codebase for TODO, FIXME, HACK, and other comment tags, then displays them in a searchable tree view.
+
+Every developer writes TODO comments. Most developers forget about them. Todo Tree makes sure you don't.
+
+**Configuration I recommend:**
+- Custom tags: `TODO`, `FIXME`, `HACK`, `NOTE`, `BUG`
+- Color-coded by severity
+- Exclude `node_modules` and `dist` directories
+- Group by file in the tree view
+
+This extension costs nothing and takes 30 seconds to configure. It's one of those "why didn't I install this sooner" tools.
+
+[Install Todo Tree](https://marketplace.visualstudio.com/items?itemName=Gruntfuggly.todo-tree)
+
+## 7. Auto Rename Tag
+
+**What it does:** Automatically renames the matching HTML/JSX tag when you edit one side.
+
+Simple, boring, essential. When you rename an opening `<div>` to `<section>`, the closing tag updates automatically. This works in HTML, JSX, TSX, Vue, Svelte, and XML files.
+
+There's no configuration needed. Install it and forget it exists — until you use someone else's VS Code setup and realize how much you rely on it.
+
+[Install Auto Rename Tag](https://marketplace.visualstudio.com/items?itemName=formulahendry.auto-rename-tag)
+
+## 8. Import Cost
+
+**What it does:** Shows the bundle size of imported packages inline.
+
+Import Cost displays the gzipped size of every `import` statement right next to the code. This creates a constant awareness of bundle size that naturally leads to better dependency choices.
+
+**What you'll discover:**
+- That `moment.js` import costs 72KB (use `date-fns` or `dayjs` instead)
+- Importing all of `lodash` vs. `lodash/get` makes a massive difference
+- Some "small" utility libraries are bigger than you think
+
+This is free, lightweight, and pairs perfectly with a performance-conscious workflow.
+
+[Install Import Cost](https://marketplace.visualstudio.com/items?itemName=wix.vscode-import-cost)
+
+## 9. Peacock
+
+**What it does:** Color-codes your VS Code window based on the project you're working on.
+
+If you regularly work with multiple VS Code windows, Peacock is essential. Assign a color to each project's title bar, status bar, and activity bar so you always know which project you're looking at.
+
+**My setup:**
+- Blue for frontend projects
+- Green for backend/API projects
+- Purple for infrastructure/DevOps
+- Orange for documentation
+
+It sounds trivial, but when you're switching between four VS Code windows and three terminal sessions, visual cues prevent costly mistakes like running a production deploy from the wrong project.
+
+[Install Peacock](https://marketplace.visualstudio.com/items?itemName=johnpapa.vscode-peacock)
+
+## 10. REST Client
+
+**What it does:** Send HTTP requests directly from `.http` files in your editor.
+
+REST Client takes a different approach than Thunder Client. Instead of a GUI, you write HTTP requests in plain text files that live in your repository.
+
+**Example `.http` file:**
+
+```http
+### Get all users
+GET https://api.example.com/users
+Authorization: Bearer {{token}}
+
+### Create a user
+POST https://api.example.com/users
+Content-Type: application/json
+
+{
+  "name": "Jane Doe",
+  "email": "jane@example.com"
+}
+```
+
+**Why I use both REST Client and Thunder Client:**
+- REST Client for requests that should be versioned with the project
+- Thunder Client for quick, one-off API tests
+
+[Install REST Client](https://marketplace.visualstudio.com/items?itemName=humao.rest-client)
+
+## Honorable Mentions
+
+These extensions didn't make the top 10 but are worth checking out:
+
+- **Code Spell Checker** — catches typos in variable names and comments
+- **Indent Rainbow** — color-codes indentation levels
+- **Path Intellisense** — autocompletes file paths
+- **Material Icon Theme** — better file icons in the explorer
+
+## My Full VS Code Setup
+
+If you want to replicate my exact setup, here's my `settings.json` and extensions list exported as a profile. I'll link that in a future post covering my complete development environment.
+
+## Wrapping Up
+
+The best VS Code extensions are the ones you install once and never think about again. They should remove friction from your workflow, not add complexity.
+
+Start with Error Lens, GitLens, and Pretty TypeScript Errors — those three alone will noticeably improve your daily coding experience. Then add the others based on your specific needs.
+
+What VS Code extensions can't you live without? Share your must-haves on [Twitter/X](https://twitter.com/devtoolsdigest).

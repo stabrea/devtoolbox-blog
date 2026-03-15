@@ -1,0 +1,55 @@
+---
+import { formatDate } from '../utils/reading-time';
+import { getReadingTime } from '../utils/reading-time';
+
+interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  category: string;
+  tags: string[];
+  slug: string;
+  featured?: boolean;
+  body?: string;
+}
+
+const { title, description, pubDate, category, tags, slug, featured = false, body = '' } = Astro.props;
+const readingTime = getReadingTime(body);
+---
+
+<article class:list={['card group overflow-hidden', featured && 'md:col-span-2']}>
+  <a href={`/${slug}`} class="block p-6">
+    <div class="flex items-center gap-3 mb-3">
+      <span class="badge">{category}</span>
+      <span class="text-xs text-slate-500 dark:text-slate-400">{formatDate(pubDate)}</span>
+      <span class="text-xs text-slate-400 dark:text-slate-500">&middot;</span>
+      <span class="text-xs text-slate-500 dark:text-slate-400">{readingTime} min read</span>
+    </div>
+
+    <h3 class:list={[
+      'font-display font-bold text-slate-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors mb-2',
+      featured ? 'text-2xl' : 'text-lg',
+    ]}>
+      {title}
+    </h3>
+
+    <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-2 mb-4">
+      {description}
+    </p>
+
+    <div class="flex items-center gap-2 flex-wrap">
+      {tags.slice(0, 3).map((tag) => (
+        <span class="text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+          #{tag}
+        </span>
+      ))}
+    </div>
+
+    <div class="mt-4 flex items-center gap-1 text-sm font-medium text-primary-600 dark:text-primary-400 opacity-0 group-hover:opacity-100 transition-opacity">
+      Read more
+      <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+      </svg>
+    </div>
+  </a>
+</article>

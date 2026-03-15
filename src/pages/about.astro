@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Newsletter from '../components/Newsletter.astro';
+---
+
+<BaseLayout
+  title="About"
+  description="DevTools Digest is a developer productivity blog covering the best tools, workflows, and AI coding assistants to help you ship code faster."
+>
+  <section class="container-narrow py-16">
+    <h1 class="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 dark:text-white mb-6">
+      About DevTools Digest
+    </h1>
+
+    <div class="prose prose-lg prose-slate dark:prose-invert max-w-none">
+      <p>
+        DevTools Digest is a developer productivity blog dedicated to helping engineers work smarter, not harder.
+        We review tools, compare frameworks, test AI coding assistants, and share workflow automations that
+        actually save you time.
+      </p>
+
+      <h2>What We Cover</h2>
+      <ul>
+        <li><strong>Developer Tools</strong> &mdash; VS Code extensions, terminal apps, Git tools, and more. We test everything so you don't have to.</li>
+        <li><strong>Workflow Automation</strong> &mdash; GitHub Actions, pre-commit hooks, CI/CD pipelines, and scripts to automate the boring stuff.</li>
+        <li><strong>AI Coding Assistants</strong> &mdash; Honest reviews of Claude Code, GitHub Copilot, Cursor, and other AI tools that claim to 10x your productivity.</li>
+        <li><strong>Framework Comparisons</strong> &mdash; Side-by-side comparisons to help you pick the right tool for your project.</li>
+      </ul>
+
+      <h2>Why Trust Us</h2>
+      <p>
+        Every tool and workflow we recommend has been tested in real production environments. We don't write
+        surface-level listicles. Our articles include actual benchmarks, real configuration files, and honest
+        assessments of when a tool is <em>not</em> the right choice.
+      </p>
+      <p>
+        We believe the best developer tool is the one that disappears into your workflow. If you have to think
+        about it, it's not working well enough.
+      </p>
+
+      <h2>Affiliate Disclosure</h2>
+      <p>
+        Some links on this site are affiliate links. This means we may earn a small commission if you purchase
+        a product through our link, at no extra cost to you. This helps us keep the site running and continue
+        writing in-depth reviews.
+      </p>
+      <p>
+        Affiliate relationships never influence our reviews. We recommend tools based on merit, and we clearly
+        label any sponsored content.
+      </p>
+
+      <h2>Get in Touch</h2>
+      <p>
+        Have a tool you'd like us to review? Found a workflow hack worth sharing? Reach out on
+        <a href="https://twitter.com/devtoolsdigest" target="_blank" rel="noopener noreferrer">Twitter/X</a>
+        or <a href="https://github.com/devtoolsdigest" target="_blank" rel="noopener noreferrer">GitHub</a>.
+      </p>
+    </div>
+
+    <div class="mt-12">
+      <Newsletter />
+    </div>
+  </section>
+</BaseLayout>

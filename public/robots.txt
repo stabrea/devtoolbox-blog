@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://devtools-digest.com/sitemap-index.xml
+
+# Block admin/draft pages
+Disallow: /draft/
+Disallow: /admin/
+
+# Allow all crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
